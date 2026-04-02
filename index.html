@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Future Forms 1 — Hora de Praticar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #0d1b2a;
+  --navy-mid: #162236;
+  --navy-light: #1e2f45;
+  --navy-card: #192840;
+  --gold: #c9a84c;
+  --gold-light: #e2c97e;
+  --gold-dim: rgba(201,168,76,0.18);
+  --cream: #f5f0e8;
+  --cream-warm: #ede7d9;
+  --text-light: #ccc9c2;
+  --text-muted: #7a7a7a;
+  --correct: #2e7d5e;
+  --correct-bg: rgba(46,125,94,0.12);
+  --correct-border: rgba(46,125,94,0.45);
+  --wrong: #8b2e2e;
+  --wrong-bg: rgba(139,46,46,0.12);
+  --wrong-border: rgba(139,46,46,0.45);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  font-family: 'Raleway', sans-serif;
+  background: var(--navy);
+  color: var(--cream);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── HEADER ─── */
+header {
+  background: var(--navy);
+  border-bottom: 1px solid var(--gold-dim);
+  padding: 2.2rem 1.5rem 1.8rem;
+  text-align: center;
+}
+.brand-label {
+  font-size: 0.6rem; letter-spacing: 0.45em; text-transform: uppercase;
+  color: var(--gold); font-weight: 600; margin-bottom: 0.5rem;
+}
+header h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 300; color: var(--cream); letter-spacing: 0.04em;
+}
+header h1 em { font-style: italic; color: var(--gold-light); }
+.header-sub {
+  font-size: 0.68rem; letter-spacing: 0.28em; text-transform: uppercase;
+  color: var(--text-muted); margin-top: 0.7rem;
+}
+.gold-line { width:50px; height:1px; background:var(--gold); margin:1.1rem auto 0; opacity:.5; }
+
+/* ─── SCORE BAR ─── */
+.score-bar {
+  max-width: 860px; margin: 1.6rem auto 0;
+  padding: 0 1.5rem;
+}
+.score-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  background: var(--navy-mid); border: 1px solid var(--gold-dim);
+  border-radius: 2px; padding: 0.9rem 1.4rem;
+}
+.score-label {
+  font-size: 0.65rem; letter-spacing: 0.25em; text-transform: uppercase;
+  color: var(--text-muted);
+}
+.score-count {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem; color: var(--gold-light); font-weight: 400;
+}
+.score-pct {
+  font-size: 0.7rem; color: var(--text-muted); letter-spacing: 0.1em;
+}
+
+/* ─── MAIN ─── */
+main { max-width: 860px; margin: 0 auto; padding: 2.5rem 1.5rem 5rem; }
+
+/* ─── SECTION HEADER ─── */
+.section-tag {
+  font-size: 0.58rem; letter-spacing: 0.42em; text-transform: uppercase;
+  color: var(--gold); font-weight: 600; margin-bottom: 0.3rem;
+}
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.9rem, 4vw, 2.7rem);
+  font-weight: 300; color: var(--cream); line-height: 1.2; margin-bottom: 0.4rem;
+}
+.section-intro {
+  font-size: 0.95rem; color: var(--text-muted); line-height: 1.75;
+  font-weight: 300; margin-bottom: 1.8rem;
+}
+.section-divider {
+  display: flex; align-items: center; gap: 1.5rem; margin: 3.5rem 0;
+}
+.section-divider::before, .section-divider::after {
+  content:''; flex:1; height:1px; background: rgba(201,168,76,0.15);
+}
+.divider-mark {
+  width:6px; height:6px; border:1px solid var(--gold); transform:rotate(45deg); opacity:.5;
+}
+
+/* ─── EXERCISE CARD ─── */
+.ex-card {
+  background: var(--navy-card);
+  border: 1px solid rgba(201,168,76,0.1);
+  border-radius: 2px; padding: 1.5rem 1.7rem;
+  margin-bottom: 1.2rem; transition: border-color 0.3s;
+}
+.ex-card.correct { border-color: var(--correct-border); background: var(--correct-bg); }
+.ex-card.wrong   { border-color: var(--wrong-border); background: var(--wrong-bg); }
+
+.ex-sentence {
+  font-size: 1.25rem; font-style: italic; color: var(--cream);
+  font-family: 'Cormorant Garamond', serif; font-weight: 400;
+  line-height: 1.6; margin-bottom: 1.1rem;
+}
+.ex-sentence strong { color: var(--gold-light); font-style: normal; }
+
+/* ─── OPTION BUTTONS ─── */
+.options { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.opt-btn {
+  padding: 0.55rem 1.3rem;
+  background: transparent;
+  border: 1px solid rgba(201,168,76,0.3);
+  color: var(--text-light);
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.8rem; font-weight: 600;
+  letter-spacing: 0.18em; text-transform: uppercase;
+  cursor: pointer; border-radius: 1px;
+  transition: all 0.2s;
+}
+.opt-btn:hover:not(:disabled) { border-color: var(--gold); color: var(--gold); }
+.opt-btn.selected-correct {
+  background: var(--correct-bg); border-color: var(--correct-border);
+  color: #6fcf97;
+}
+.opt-btn.selected-wrong {
+  background: var(--wrong-bg); border-color: var(--wrong-border);
+  color: #eb5757;
+}
+.opt-btn.reveal-correct {
+  border-color: var(--correct-border); color: #6fcf97;
+}
+.opt-btn:disabled { cursor: default; }
+
+/* ─── FEEDBACK ─── */
+.feedback {
+  margin-top: 1rem; padding: 0.9rem 1.2rem;
+  border-radius: 1px; font-size: 0.92rem;
+  line-height: 1.8; font-weight: 300;
+  display: none;
+}
+.feedback.show { display: block; }
+.feedback.correct-fb {
+  background: rgba(46,125,94,0.1); border-left: 2px solid #2e7d5e;
+  color: #a8d5bc;
+}
+.feedback.wrong-fb {
+  background: rgba(139,46,46,0.1); border-left: 2px solid #8b2e2e;
+  color: #e8a0a0;
+}
+.feedback strong { color: var(--cream); font-weight: 600; }
+.feedback .correct-label { color: #6fcf97; font-weight: 700; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; }
+.feedback .wrong-label { color: #eb5757; font-weight: 700; font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; }
+
+/* ─── FILL IN THE BLANK ─── */
+.blank-container { margin-bottom: 1.8rem; }
+.blank-sentence {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem; color: var(--cream); line-height: 2.2;
+  font-style: italic;
+}
+.blank-input {
+  background: transparent;
+  border: none; border-bottom: 1.5px solid var(--gold);
+  color: var(--gold-light);
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem; font-style: italic;
+  width: 200px; text-align: center;
+  outline: none; padding: 0 0.3rem;
+  transition: border-color 0.2s;
+}
+.blank-input:focus { border-color: var(--gold-light); }
+.blank-input.correct-input { border-color: #2e7d5e; color: #6fcf97; }
+.blank-input.wrong-input   { border-color: #8b2e2e; color: #eb5757; }
+.blank-input:disabled      { cursor: default; }
+
+.check-btn {
+  display: block; margin: 1.6rem 0 0;
+  padding: 0.75rem 2.4rem;
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  font-family: 'Raleway', sans-serif;
+  font-size: 0.68rem; font-weight: 700;
+  letter-spacing: 0.35em; text-transform: uppercase;
+  cursor: pointer; transition: all 0.25s;
+}
+.check-btn:hover:not(:disabled) { background: var(--gold); color: var(--navy); }
+.check-btn:disabled { opacity: 0.4; cursor: default; }
+
+.blank-feedback {
+  margin-top: 0.6rem; font-size: 0.8rem; line-height: 1.7;
+  color: var(--text-muted); font-weight: 300; display: none;
+}
+.blank-feedback.show { display: block; }
+.blank-feedback .correct-answer { color: #6fcf97; font-weight: 600; }
+.blank-feedback .wrong-answer   { color: #eb5757; font-weight: 600; }
+
+/* ─── TEXT EXERCISE ─── */
+.text-block {
+  background: var(--navy-mid);
+  border: 1px solid var(--gold-dim);
+  border-radius: 2px; padding: 1.8rem 2rem;
+  margin-bottom: 1.6rem;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem; line-height: 2.6; color: var(--cream);
+  font-style: normal;
+}
+
+/* ─── PROGRESS ─── */
+.section-progress {
+  display: flex; align-items: center; gap: 0.8rem;
+  margin-bottom: 1.4rem;
+}
+.progress-track {
+  flex: 1; height: 2px; background: rgba(201,168,76,0.12);
+  border-radius: 1px; overflow: hidden;
+}
+.progress-fill {
+  height: 100%; background: var(--gold); width: 0%;
+  transition: width 0.4s ease;
+}
+.progress-label {
+  font-size: 0.62rem; letter-spacing: 0.2em; color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  border-top: 1px solid var(--gold-dim);
+  padding: 2.5rem 1.5rem; text-align: center;
+}
+.footer-brand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1rem; font-weight: 300;
+  letter-spacing: 0.25em; color: var(--gold);
+  text-transform: uppercase; margin-bottom: 1.2rem;
+}
+.footer-links { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; }
+.footer-link {
+  display: flex; align-items: center; gap: 0.5rem;
+  text-decoration: none; color: var(--text-muted);
+  font-size: 0.76rem; letter-spacing: 0.07em;
+  transition: color 0.2s;
+}
+.footer-link:hover { color: var(--gold-light); }
+.footer-link svg { width:15px; height:15px; fill:currentColor; }
+.footer-copy {
+  font-size: 0.62rem; color: rgba(138,138,138,0.35);
+  letter-spacing: 0.12em; text-transform: uppercase; margin-top: 1.6rem;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand-label">MD Talk — Grammar Series</div>
+  <h1>Future Forms <em>I</em> — Hora de Praticar</h1>
+  <div class="header-sub">Exercícios com correção em tempo real</div>
+  <div class="gold-line"></div>
+</header>
+
+<div class="score-bar">
+  <div class="score-inner">
+    <div class="score-label">Pontuação geral</div>
+    <div class="score-count"><span id="total-correct">0</span> / <span id="total-questions">0</span></div>
+    <div class="score-pct" id="total-pct">—</div>
+  </div>
+</div>
+
+<main>
+
+<!-- ══════════════════════════════════════════
+     EXERCÍCIO 1 — Going to x -ing
+════════════════════════════════════════════ -->
+<div class="section-tag">Exercício 1</div>
+<div class="section-title">Intenção ou Compromisso?</div>
+<p class="section-intro">Leia cada frase e decida: é uma intenção pessoal (<em>going to</em>) ou um compromisso já marcado com outra pessoa (<em>-ing</em>)?</p>
+
+<div class="section-progress">
+  <div class="progress-track"><div class="progress-fill" id="p1-fill"></div></div>
+  <div class="progress-label" id="p1-label">0 / 8</div>
+</div>
+
+<div id="section1"></div>
+
+<div class="section-divider"><div class="divider-mark"></div></div>
+
+<!-- ══════════════════════════════════════════
+     EXERCÍCIO 2 — Usos do Will
+════════════════════════════════════════════ -->
+<div class="section-tag">Exercício 2</div>
+<div class="section-title">Qual uso do <em>will</em>?</div>
+<p class="section-intro">Identifique se o <em>will</em> em cada frase representa uma oferta, uma promessa, um fato futuro ou uma decisão instantânea.</p>
+
+<div class="section-progress">
+  <div class="progress-track"><div class="progress-fill" id="p2-fill"></div></div>
+  <div class="progress-label" id="p2-label">0 / 8</div>
+</div>
+
+<div id="section2"></div>
+
+<div class="section-divider"><div class="divider-mark"></div></div>
+
+<!-- ══════════════════════════════════════════
+     EXERCÍCIO 3 — Previsão: Will x Going to
+════════════════════════════════════════════ -->
+<div class="section-tag">Exercício 3</div>
+<div class="section-title">Opinião ou Evidência?</div>
+<p class="section-intro">A previsão está baseada em uma opinião pessoal (<em>will</em>) ou em uma evidência concreta e visível (<em>going to</em>)?</p>
+
+<div class="section-progress">
+  <div class="progress-track"><div class="progress-fill" id="p3-fill"></div></div>
+  <div class="progress-label" id="p3-label">0 / 7</div>
+</div>
+
+<div id="section3"></div>
+
+<div class="section-divider"><div class="divider-mark"></div></div>
+
+<!-- ══════════════════════════════════════════
+     EXERCÍCIO 4 — Mix Total
+════════════════════════════════════════════ -->
+<div class="section-tag">Exercício 4</div>
+<div class="section-title">Tudo junto — incluindo <em>shall</em></div>
+<p class="section-intro">Identifique a função de cada estrutura de futuro: intenção, compromisso, oferta (will), promessa, fato futuro, decisão instantânea, previsão por opinião, previsão por evidência, oferta com <em>shall</em> ou sugestão com <em>shall</em>.</p>
+
+<div class="section-progress">
+  <div class="progress-track"><div class="progress-fill" id="p4-fill"></div></div>
+  <div class="progress-label" id="p4-label">0 / 10</div>
+</div>
+
+<div id="section4"></div>
+
+<div class="section-divider"><div class="divider-mark"></div></div>
+
+<!-- ══════════════════════════════════════════
+     EXERCÍCIO 5 — Complete o texto
+════════════════════════════════════════════ -->
+<div class="section-tag">Exercício 5</div>
+<div class="section-title">Complete o texto</div>
+<p class="section-intro">Preencha cada lacuna com a forma correta do futuro. Use a forma do verbo indicada entre parênteses como guia. Pressione <em>Verificar</em> ao terminar.</p>
+
+<div class="blank-container">
+  <div class="text-block" id="text-exercise"></div>
+  <button class="check-btn" id="check-text-btn" onclick="checkText()">Verificar respostas</button>
+  <div class="blank-feedback" id="text-global-fb"></div>
+</div>
+
+</main>
+
+<footer>
+  <div class="footer-brand">Instituto MD Talk</div>
+  <div class="footer-links">
+    <a href="https://instagram.com/inglesmedico.thaifaria" target="_blank" class="footer-link">
+      <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>
+      @inglesmedico.thaifaria
+    </a>
+    <a href="https://wa.me/5514997758941" target="_blank" class="footer-link">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 00-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      +55 14 99775-8941
+    </a>
+  </div>
+  <div class="footer-copy">MD Talk — Medical English Excellence</div>
+</footer>
+
+<script>
+// ════════════════════════════════════════════
+// DATA
+// ════════════════════════════════════════════
+
+const s1Data = [
+  {
+    sentence: "I<strong>'m presenting</strong> my research at the conference next Monday.",
+    options: ["Intenção", "Compromisso"],
+    answer: 1,
+    explanation: "<span class='wrong-label'>Atenção!</span> <strong>I'm presenting next Monday</strong> é um <strong>compromisso</strong> — o evento está agendado, há um horário, uma organização e outras pessoas esperando por você. O verbo no -ing com expressão de tempo futuro indica exatamente isso.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> <strong>I'm presenting next Monday</strong> é um <strong>compromisso</strong>: o evento já está marcado, com hora, local e outras pessoas envolvidas. O -ing com expressão de tempo futuro sinaliza exatamente isso."
+  },
+  {
+    sentence: "She<strong>'s going to</strong> review all the lab results before discharge.",
+    options: ["Intenção", "Compromisso"],
+    answer: 0,
+    explanation: "<span class='wrong-label'>Atenção!</span> <strong>Going to</strong> expressa uma <strong>intenção</strong> — ela decidiu fazer isso, mas não há um horário marcado com outra pessoa. É um plano pessoal, ainda que com grande certeza de que vai acontecer.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> <strong>Going to</strong> indica <strong>intenção</strong>: ela já tomou essa decisão internamente, mas não é um compromisso com outra parte — é um plano pessoal."
+  },
+  {
+    sentence: "We<strong>'re meeting</strong> with the ethics committee on Thursday at 2 PM.",
+    options: ["Intenção", "Compromisso"],
+    answer: 1,
+    explanation: "<span class='wrong-label'>Atenção!</span> Quando há horário marcado, local definido e outras partes envolvidas — como uma reunião com o comitê —, usamos o <strong>-ing com tempo futuro</strong>. Isso é um <strong>compromisso</strong>, não uma intenção pessoal.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Reunião com comitê, dia e hora definidos: isso é <strong>compromisso</strong>. O -ing com expressão de tempo futuro é a escolha certa aqui."
+  },
+  {
+    sentence: "I<strong>'m going to</strong> read more about pulmonary fibrosis this week.",
+    options: ["Intenção", "Compromisso"],
+    answer: 0,
+    explanation: "<span class='wrong-label'>Atenção!</span> Ler sobre um assunto é um plano <em>pessoal</em>: depende apenas de você, sem outra parte envolvida. Isso é uma <strong>intenção</strong> — exatamente o uso de <strong>going to</strong>.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Ler por conta própria é uma <strong>intenção</strong> pessoal — nenhuma outra parte está esperando. <em>Going to</em> é a escolha certa."
+  },
+  {
+    sentence: "The patient<strong>'s seeing</strong> the oncologist tomorrow morning.",
+    options: ["Intenção", "Compromisso"],
+    answer: 1,
+    explanation: "<span class='wrong-label'>Atenção!</span> A consulta com o oncologista já está <em>marcada</em> — há um médico, um horário e uma clínica aguardando. Isso é um <strong>compromisso</strong>, não uma intenção.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Consulta agendada com profissional de saúde = <strong>compromisso</strong>. O -ing com <em>tomorrow morning</em> deixa isso claro."
+  },
+  {
+    sentence: "I<strong>'m going to</strong> start exercising more regularly.",
+    options: ["Intenção", "Compromisso"],
+    answer: 0,
+    explanation: "<span class='wrong-label'>Atenção!</span> Este é um plano pessoal clássico — sem horário específico, sem outra pessoa envolvida. É pura <strong>intenção</strong>. Mesmo que a pessoa tenha certeza que vai fazer, ainda é só intenção.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Plano pessoal sem horário nem outra parte envolvida = <strong>intenção</strong>. O <em>going to</em> é o marcador perfeito aqui."
+  },
+  {
+    sentence: "She<strong>'s flying</strong> to London for the symposium next week.",
+    options: ["Intenção", "Compromisso"],
+    answer: 1,
+    explanation: "<span class='wrong-label'>Atenção!</span> Voo marcado, simpósio registrado — tudo isso envolve outras partes (companhia aérea, organizadores). É um <strong>compromisso</strong>. Se ela disser <em>I'm going to fly to London</em>, pareceria que ainda não comprou a passagem!",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Voo comprado, simpósio inscrito: isso é um <strong>compromisso</strong> concreto. O -ing sinalizal que está tudo planejado e confirmado com outras partes."
+  },
+  {
+    sentence: "He<strong>'s going to</strong> ask for a second opinion.",
+    options: ["Intenção", "Compromisso"],
+    answer: 0,
+    explanation: "<span class='wrong-label'>Atenção!</span> Pedir uma segunda opinião ainda é só uma decisão interna — nenhuma consulta foi marcada ainda. Isso é uma <strong>intenção</strong>. Se ele já tivesse marcado com outro médico, diria: <em>He's seeing another doctor next week.</em>",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Decisão tomada, mas ainda não agendada com ninguém: <strong>intenção</strong> pura. Se a consulta já estivesse marcada, ele usaria o -ing."
+  }
+];
+
+const s2Data = [
+  {
+    sentence: "You look exhausted — <strong>I'll get you a coffee.</strong>",
+    options: ["Oferta", "Promessa", "Fato futuro", "Decisão instantânea"],
+    answer: 0,
+    explanation: "<span class='wrong-label'>Atenção!</span> Isso é uma <strong>oferta espontânea</strong>: ao ver alguém cansado, você decide na hora ajudar. O <em>will</em> aqui não foi planejado — surgiu da situação. Diferente de promessa, que implica um comprometimento mais formal.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> <strong>Oferta</strong> espontânea: ao perceber que a pessoa está cansada, você reage na hora oferecendo ajuda. Clássico uso de <em>will</em>."
+  },
+  {
+    sentence: "<strong>I will always support you</strong> through this treatment.",
+    options: ["Oferta", "Promessa", "Fato futuro", "Decisão instantânea"],
+    answer: 1,
+    explanation: "<span class='wrong-label'>Atenção!</span> A palavra <em>always</em> e o comprometimento emocional são sinais de <strong>promessa</strong>. O falante está se comprometendo com alguém — há um peso pessoal e moral nessa frase, não apenas uma ação pontual.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> <em>Always</em> + comprometimento emocional = <strong>promessa</strong>. O falante está se vinculando a outra pessoa de forma firme."
+  },
+  {
+    sentence: "The medication <strong>will take effect</strong> within 30 minutes.",
+    options: ["Oferta", "Promessa", "Fato futuro", "Decisão instantânea"],
+    answer: 2,
+    explanation: "<span class='wrong-label'>Atenção!</span> O medicamento agir no organismo é um processo biológico — <strong>não depende da intenção de ninguém</strong>. É um <strong>fato futuro</strong>: vai acontecer independentemente, é uma consequência natural e previsível.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Processo farmacológico independe de intenção humana. É um <strong>fato futuro</strong> — consequência natural e previsível."
+  },
+  {
+    sentence: "The menu? Oh, <strong>I'll have the grilled salmon</strong>, please.",
+    options: ["Oferta", "Promessa", "Fato futuro", "Decisão instantânea"],
+    answer: 3,
+    explanation: "<span class='wrong-label'>Atenção!</span> A pessoa está escolhendo na hora, no restaurante — não havia planejamento anterior. Isso é uma <strong>decisão instantânea</strong>: o <em>will</em> marca exatamente o momento em que a decisão é tomada.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Escolha feita no exato momento, sem planejamento prévio: <strong>decisão instantânea</strong>. O <em>will</em> captura esse momento perfeitamente."
+  },
+  {
+    sentence: "<strong>I'll send you</strong> the discharge summary as soon as it's ready.",
+    options: ["Oferta", "Promessa", "Fato futuro", "Decisão instantânea"],
+    answer: 1,
+    explanation: "<span class='wrong-label'>Atenção!</span> Comprometer-se a enviar um documento específico para alguém é uma <strong>promessa</strong> — há uma expectativa criada, e o paciente ou colega vai aguardar. Não é uma oferta genérica nem uma decisão espontânea.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Comprometimento específico com outra pessoa = <strong>promessa</strong>. Uma expectativa foi criada e deve ser cumprida."
+  },
+  {
+    sentence: "Wait — the printer is out of paper? <strong>I'll grab some</strong> from the supply room.",
+    options: ["Oferta", "Promessa", "Fato futuro", "Decisão instantânea"],
+    answer: 3,
+    explanation: "<span class='wrong-label'>Atenção!</span> A pessoa descobriu o problema nesse instante e reagiu imediatamente. Isso é uma <strong>decisão instantânea</strong> — não havia plano, foi uma reação à situação.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Descobriu o problema agora, reagiu agora: <strong>decisão instantânea</strong>. O <em>will</em> capta exatamente essa reatividade."
+  },
+  {
+    sentence: "Resistance to antibiotics <strong>will become</strong> one of the biggest health crises of this century.",
+    options: ["Oferta", "Promessa", "Fato futuro", "Decisão instantânea"],
+    answer: 2,
+    explanation: "<span class='wrong-label'>Atenção!</span> A resistência bacteriana é uma tendência global — <strong>não depende da intenção de nenhuma pessoa</strong>. É um <strong>fato futuro</strong>: inevitável, fora do controle individual.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Processo global independente de qualquer decisão individual: <strong>fato futuro</strong>."
+  },
+  {
+    sentence: "<strong>I'll never tell</strong> anyone what you just told me.",
+    options: ["Oferta", "Promessa", "Fato futuro", "Decisão instantânea"],
+    answer: 1,
+    explanation: "<span class='wrong-label'>Atenção!</span> <em>Never tell</em> alguém algo confidencial é um comprometimento pessoal e moral. É uma <strong>promessa</strong> — o falante está se vinculando emocionalmente a guardar um segredo.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Comprometimento pessoal e moral de confidencialidade = <strong>promessa</strong>."
+  }
+];
+
+const s3Data = [
+  {
+    sentence: "Look at his oxygen saturation — he<strong>'s going to</strong> need intubation.",
+    options: ["Previsão por evidência (going to)", "Previsão por opinião (will)"],
+    answer: 0,
+    explanation: "<span class='wrong-label'>Atenção!</span> A saturação baixa <em>visível no monitor</em> é uma evidência concreta e imediata. Quando há algo observável no presente que indica o desfecho, usamos <strong>going to</strong>. O médico não está opinando — está reagindo a um dado clínico.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Dado clínico visível (saturação) → desfecho previsto. Isso é <strong>evidência concreta</strong>, não opinião. <em>Going to</em> é o marcador certo."
+  },
+  {
+    sentence: "I think the new protocol <strong>will reduce</strong> hospital-acquired infections significantly.",
+    options: ["Previsão por evidência (going to)", "Previsão por opinião (will)"],
+    answer: 1,
+    explanation: "<span class='wrong-label'>Atenção!</span> <em>I think</em> é o marcador claro de <strong>opinião</strong>. O falante está estimando, não observando uma evidência presente. O <em>will</em> aqui é o marcador correto para previsão baseada em julgamento pessoal.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> <em>I think</em> + estimativa = <strong>previsão por opinião</strong>. O <em>will</em> é o marcador certo quando não há evidência concreta visível."
+  },
+  {
+    sentence: "Dark clouds everywhere — it<strong>'s going to</strong> storm.",
+    options: ["Previsão por evidência (going to)", "Previsão por opinião (will)"],
+    answer: 0,
+    explanation: "<span class='wrong-label'>Atenção!</span> As nuvens escuras são uma <em>evidência visível agora</em>. A chuva é uma consequência direta do que se observa no presente. Use <strong>going to</strong> sempre que houver algo concreto e observável indicando o desfecho.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Evidência visual e presente (nuvens escuras) → previsão com <strong>going to</strong>. Clássico."
+  },
+  {
+    sentence: "Researchers believe this compound <strong>will</strong> eventually <strong>replace</strong> traditional chemotherapy.",
+    options: ["Previsão por evidência (going to)", "Previsão por opinião (will)"],
+    answer: 1,
+    explanation: "<span class='wrong-label'>Atenção!</span> <em>Researchers believe</em> é uma crença, uma estimativa científica — não uma evidência imediata e visível. Isso é <strong>previsão por opinião</strong>, mesmo que seja uma opinião embasada.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Crença científica, não evidência imediata: <strong>previsão por opinião</strong>. O <em>will</em> é o marcador adequado."
+  },
+  {
+    sentence: "He<strong>'s going to</strong> faint — look, he's already losing his balance.",
+    options: ["Previsão por evidência (going to)", "Previsão por opinião (will)"],
+    answer: 0,
+    explanation: "<span class='wrong-label'>Atenção!</span> Perder o equilíbrio é uma evidência <em>visível e imediata</em> do desmaio iminente. Quando você vê o sinal e prevê a consequência, use <strong>going to</strong>. Não é uma opinião — é uma observação clínica direta.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Sinal clínico presente e visível (perda de equilíbrio) → previsão com <strong>going to</strong>."
+  },
+  {
+    sentence: "I don't think this patient <strong>will</strong> respond well to immunotherapy.",
+    options: ["Previsão por evidência (going to)", "Previsão por opinião (will)"],
+    answer: 1,
+    explanation: "<span class='wrong-label'>Atenção!</span> <em>I don't think</em> é opinião clínica — não há dado imediato e concreto sendo observado neste momento. Isso é <strong>previsão por opinião</strong>: o médico está usando seu julgamento e experiência.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Julgamento clínico sem evidência concreta presente = <strong>previsão por opinião</strong>. <em>Will</em> + <em>I think/I don't think</em> é a fórmula típica."
+  },
+  {
+    sentence: "The test results are terrible — she<strong>'s going to</strong> need surgery.",
+    options: ["Previsão por evidência (going to)", "Previsão por opinião (will)"],
+    answer: 0,
+    explanation: "<span class='wrong-label'>Atenção!</span> Resultados de exames ruins são uma <em>evidência concreta</em>: os dados estão ali, em mãos. A necessidade de cirurgia é consequência direta do que foi observado. Use <strong>going to</strong>.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Resultados de exames como evidência concreta → previsão com <strong>going to</strong>."
+  }
+];
+
+const s4Data = [
+  {
+    sentence: "<strong>Shall I</strong> call the patient's family now?",
+    options: ["Oferta (shall)", "Sugestão (shall)", "Intenção (going to)", "Promessa (will)"],
+    answer: 0,
+    explanation: "<span class='wrong-label'>Atenção!</span> <em>Shall I</em> é a estrutura de <strong>oferta com shall</strong>: o falante se oferece para fazer algo por alguém ou pela situação. É mais formal e cuidadoso do que <em>Do you want me to...?</em>",
+    explanation_correct: "<span class='correct-label'>Correto!</span> <em>Shall I</em> = <strong>oferta formal</strong>. O falante propõe uma ação em benefício de outra pessoa ou da situação."
+  },
+  {
+    sentence: "I<strong>'m operating</strong> on two patients tomorrow — I can't reschedule.",
+    options: ["Compromisso (-ing)", "Intenção (going to)", "Decisão instantânea (will)", "Fato futuro (will)"],
+    answer: 0,
+    explanation: "<span class='wrong-label'>Atenção!</span> Cirurgias agendadas envolvem pacientes, equipe, bloco cirúrgico — tudo confirmado. Isso é um <strong>compromisso</strong> concreto, marcado com o -ing + tempo futuro.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Cirurgia agendada com pacientes e equipe: <strong>compromisso</strong> clássico com -ing."
+  },
+  {
+    sentence: "<strong>Shall we</strong> grab lunch after the ward round?",
+    options: ["Sugestão (shall)", "Oferta (shall)", "Decisão instantânea (will)", "Intenção (going to)"],
+    answer: 0,
+    explanation: "<span class='wrong-label'>Atenção!</span> <em>Shall we</em> é a forma de fazer uma <strong>sugestão perguntando</strong> — você propõe algo e abre espaço para a outra pessoa responder. Diferente de <em>let's</em>, que propõe sem perguntar.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> <em>Shall we</em> = <strong>sugestão na forma de pergunta</strong>. Diferente de <em>let's</em>, que é uma proposta direta sem abrir espaço para resposta."
+  },
+  {
+    sentence: "She<strong>'s going to</strong> apply for the residency program in São Paulo.",
+    options: ["Intenção (going to)", "Compromisso (-ing)", "Previsão por opinião (will)", "Promessa (will)"],
+    answer: 0,
+    explanation: "<span class='wrong-label'>Atenção!</span> Decidiu se candidatar, mas ainda não há inscrição feita nem compromisso com outra parte. É uma <strong>intenção pessoal</strong> — exatamente o uso de <em>going to</em>.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Decisão pessoal tomada, sem outra parte envolvida ainda: <strong>intenção</strong> com <em>going to</em>."
+  },
+  {
+    sentence: "Antibiotic resistance <strong>will</strong> inevitably <strong>increase</strong> without coordinated global action.",
+    options: ["Fato futuro (will)", "Promessa (will)", "Oferta (will)", "Intenção (going to)"],
+    answer: 0,
+    explanation: "<span class='wrong-label'>Atenção!</span> Isso é uma consequência que <strong>não depende de intenção de ninguém</strong> — é um processo global, inevitável, fora do controle individual. Isso é <strong>fato futuro</strong>.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Tendência global independente de intenção individual = <strong>fato futuro</strong> com <em>will</em>."
+  },
+  {
+    sentence: "The BP just dropped to 80/50 — <strong>I'll push</strong> a fluid bolus now.",
+    options: ["Decisão instantânea (will)", "Promessa (will)", "Oferta (will)", "Compromisso (-ing)"],
+    answer: 0,
+    explanation: "<span class='wrong-label'>Atenção!</span> O médico viu os dados e reagiu <em>imediatamente</em>. Não havia plano anterior. Isso é uma <strong>decisão instantânea</strong> — o <em>will</em> marcando o exato momento em que a decisão é tomada.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Reação imediata a um dado clínico novo: <strong>decisão instantânea</strong> com <em>will</em>."
+  },
+  {
+    sentence: "I think patients <strong>will</strong> generally <strong>prefer</strong> the new outpatient model.",
+    options: ["Previsão por opinião (will)", "Previsão por evidência (going to)", "Fato futuro (will)", "Intenção (going to)"],
+    answer: 0,
+    explanation: "<span class='wrong-label'>Atenção!</span> <em>I think</em> + estimativa sem evidência imediata = <strong>previsão por opinião</strong>. O falante está usando seu julgamento, não observando algo concreto agora.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Estimativa pessoal sem evidência concreta presente: <strong>previsão por opinião</strong> com <em>will</em>."
+  },
+  {
+    sentence: "You look cold — <strong>I'll turn</strong> the heating up.",
+    options: ["Oferta (will)", "Promessa (will)", "Decisão instantânea (will)", "Fato futuro (will)"],
+    answer: 0,
+    explanation: "<span class='wrong-label'>Atenção!</span> Ao perceber que alguém está com frio, o falante <em>espontaneamente</em> se oferece para ajustar o aquecimento. Isso é uma <strong>oferta</strong> — o <em>will</em> aqui nasce da observação de uma necessidade do outro.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Percepção de uma necessidade alheia → oferta espontânea. <strong>Oferta</strong> com <em>will</em>."
+  },
+  {
+    sentence: "<strong>I will</strong> always keep your medical information confidential.",
+    options: ["Promessa (will)", "Fato futuro (will)", "Oferta (will)", "Intenção (going to)"],
+    answer: 0,
+    explanation: "<span class='wrong-label'>Atenção!</span> Comprometimento ético e pessoal com o paciente: isso é uma <strong>promessa</strong>. O <em>always</em> e o peso do contexto clínico reforçam o vínculo moral.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Comprometimento ético com o paciente = <strong>promessa</strong> com <em>will</em>."
+  },
+  {
+    sentence: "His vitals are deteriorating fast — he<strong>'s going to</strong> crash.",
+    options: ["Previsão por evidência (going to)", "Previsão por opinião (will)", "Fato futuro (will)", "Intenção (going to)"],
+    answer: 0,
+    explanation: "<span class='wrong-label'>Atenção!</span> A piora dos sinais vitais é uma <em>evidência clínica visível e imediata</em>. Não é opinião — é observação direta. Use <strong>going to</strong> quando há algo concreto presente que indica o desfecho.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Sinais vitais deteriorando agora = evidência presente e concreta → <strong>going to</strong>."
+  }
+];
+
+const textItems = [
+  {
+    before: "Dr. Carvalho ",
+    hint: "(have / compromisso)",
+    after: " a conference call with the specialist team",
+    hint2: " at 9 AM tomorrow.",
+    answer: "is having",
+    accepted: ["is having"],
+    note: "<em>Is having</em> — compromisso já agendado com outros profissionais (horário e partes definidos)."
+  },
+  {
+    before: "She ",
+    hint: "(present / intenção)",
+    after: " a new paper on sepsis protocols at the next symposium,",
+    hint2: " but she hasn't registered yet.",
+    answer: "is going to present",
+    accepted: ["is going to present", "going to present"],
+    note: "<em>Is going to present</em> — intenção decidida, mas sem inscrição confirmada ainda."
+  },
+  {
+    before: "\"Don't worry — ",
+    hint: "(explain / promessa)",
+    after: " the diagnosis to your family",
+    hint2: " personally,\" the doctor said.",
+    answer: "I'll explain",
+    accepted: ["i'll explain", "i will explain", "ill explain"],
+    note: "<em>I'll explain</em> — promessa direta feita ao paciente."
+  },
+  {
+    before: "Look at those test results — the inflammation markers are extremely high. He ",
+    hint: "(need / evidência)",
+    after: " aggressive treatment",
+    hint2: " immediately.",
+    answer: "is going to need",
+    accepted: ["is going to need", "going to need"],
+    note: "<em>Is going to need</em> — evidência concreta (resultados) → previsão imediata."
+  },
+  {
+    before: "The nurse said: \"",
+    hint: "(take / oferta shall)",
+    after: " your temperature now,",
+    hint2: " Dr. Lima?\"",
+    answer: "Shall I take",
+    accepted: ["shall i take", "shall i"],
+    note: "<em>Shall I take</em> — oferta formal com <em>shall</em>, típica em contexto clínico."
+  },
+  {
+    before: "The new hospital wing ",
+    hint: "(open / fato futuro)",
+    after: " in March.",
+    hint2: " Nothing will change that.",
+    answer: "will open",
+    accepted: ["will open"],
+    note: "<em>Will open</em> — fato futuro: está programado como evento fora do controle individual."
+  },
+  {
+    before: "Experts believe telemedicine ",
+    hint: "(transform / opinião)",
+    after: " healthcare in Brazil",
+    hint2: " over the next decade.",
+    answer: "will transform",
+    accepted: ["will transform"],
+    note: "<em>Will transform</em> — previsão por opinião: estimativa de especialistas, não evidência imediata."
+  },
+  {
+    before: "\"",
+    hint: "(order / sugestão shall)",
+    after: " sushi for the team meeting?",
+    hint2: "\" asked the coordinator.",
+    answer: "Shall we order",
+    accepted: ["shall we order", "shall we"],
+    note: "<em>Shall we order</em> — sugestão na forma de pergunta. <em>Let's order</em> seria uma proposta, não uma pergunta."
+  }
+];
+
+// ════════════════════════════════════════════
+// STATE
+// ════════════════════════════════════════════
+let totalCorrect = 0;
+let totalAnswered = 0;
+const totalQuestions = s1Data.length + s2Data.length + s3Data.length + s4Data.length + textItems.length;
+
+function updateScore(correct) {
+  if (correct) totalCorrect++;
+  totalAnswered++;
+  document.getElementById('total-correct').textContent = totalCorrect;
+  document.getElementById('total-questions').textContent = totalAnswered;
+  const pct = Math.round((totalCorrect / totalAnswered) * 100);
+  document.getElementById('total-pct').textContent = pct + '%';
+}
+
+// ════════════════════════════════════════════
+// BUILD MULTIPLE CHOICE SECTIONS
+// ════════════════════════════════════════════
+function buildSection(data, containerId, sectionIdx) {
+  const container = document.getElementById(containerId);
+  const answered = new Array(data.length).fill(false);
+
+  data.forEach((item, i) => {
+    const card = document.createElement('div');
+    card.className = 'ex-card';
+    card.id = `card-${sectionIdx}-${i}`;
+
+    const sent = document.createElement('div');
+    sent.className = 'ex-sentence';
+    sent.innerHTML = item.sentence;
+    card.appendChild(sent);
+
+    const opts = document.createElement('div');
+    opts.className = 'options';
+
+    item.options.forEach((opt, j) => {
+      const btn = document.createElement('button');
+      btn.className = 'opt-btn';
+      btn.textContent = opt;
+      btn.onclick = () => {
+        if (answered[i]) return;
+        answered[i] = true;
+        const isCorrect = j === item.answer;
+        updateScore(isCorrect);
+        updateProgress(sectionIdx, data.length, answered);
+
+        // Mark buttons
+        Array.from(opts.querySelectorAll('.opt-btn')).forEach((b, k) => {
+          b.disabled = true;
+          if (k === item.answer) b.classList.add('reveal-correct');
+        });
+        if (!isCorrect) btn.classList.add('selected-wrong');
+        else btn.classList.remove('reveal-correct'), btn.classList.add('selected-correct');
+
+        // Show feedback
+        const fb = card.querySelector('.feedback');
+        fb.classList.add('show');
+        if (isCorrect) {
+          fb.classList.add('correct-fb');
+          fb.innerHTML = item.explanation_correct;
+        } else {
+          fb.classList.add('wrong-fb');
+          fb.innerHTML = item.explanation;
+        }
+        card.classList.add(isCorrect ? 'correct' : 'wrong');
+      };
+      opts.appendChild(btn);
+    });
+    card.appendChild(opts);
+
+    const fb = document.createElement('div');
+    fb.className = 'feedback';
+    card.appendChild(fb);
+
+    container.appendChild(card);
+  });
+}
+
+function updateProgress(sectionIdx, total, answered) {
+  const done = answered.filter(Boolean).length;
+  const fill = document.getElementById(`p${sectionIdx}-fill`);
+  const label = document.getElementById(`p${sectionIdx}-label`);
+  if (fill) fill.style.width = (done / total * 100) + '%';
+  if (label) label.textContent = `${done} / ${total}`;
+}
+
+// ════════════════════════════════════════════
+// BUILD TEXT EXERCISE
+// ════════════════════════════════════════════
+function buildText() {
+  const block = document.getElementById('text-exercise');
+  let html = '<p style="font-size:0.75rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold);font-family:\'Raleway\',sans-serif;font-weight:600;margin-bottom:1rem;font-style:normal;">A Day at the Hospital</p>';
+
+  textItems.forEach((item, i) => {
+    html += `${item.before}<span style="display:inline-block;vertical-align:baseline;">
+      <input class="blank-input" id="blank-${i}" type="text" placeholder="${item.hint}" autocomplete="off" spellcheck="false">
+    </span>${item.after}${item.hint2} `;
+  });
+
+  html += `<div id="blanks-fb-list"></div>`;
+  block.innerHTML = html;
+}
+
+function checkText() {
+  const btn = document.getElementById('check-text-btn');
+  btn.disabled = true;
+  let correct = 0;
+  const fbList = document.getElementById('blanks-fb-list');
+  fbList.innerHTML = '<div style="margin-top:1.2rem;border-top:1px solid var(--gold-dim);padding-top:1rem;"></div>';
+
+  textItems.forEach((item, i) => {
+    const input = document.getElementById(`blank-${i}`);
+    const val = input.value.trim().toLowerCase();
+    const isCorrect = item.accepted.some(a => val === a.toLowerCase());
+
+    input.disabled = true;
+    input.classList.add(isCorrect ? 'correct-input' : 'wrong-input');
+    if (isCorrect) correct++;
+
+    const div = document.createElement('div');
+    div.className = 'blank-feedback show';
+    div.style.marginBottom = '0.5rem';
+    if (isCorrect) {
+      div.innerHTML = `<span class="correct-answer">${i+1}. Correto!</span> ${item.note}`;
+    } else {
+      div.innerHTML = `<span class="wrong-answer">${i+1}. Resposta esperada: <em>${item.answer}</em>.</span> ${item.note}`;
+    }
+    fbList.querySelector('div').appendChild(div);
+
+    updateScore(isCorrect);
+  });
+
+  updateProgress(5, textItems.length, new Array(textItems.length).fill(true));
+
+  const gfb = document.getElementById('text-global-fb');
+  gfb.className = 'blank-feedback show';
+  gfb.style.marginTop = '0.8rem';
+  const pct = Math.round(correct / textItems.length * 100);
+  if (pct === 100) {
+    gfb.innerHTML = `<span class="correct-answer">Perfeito! ${correct}/${textItems.length} corretos.</span> Excelente domínio das formas!`;
+  } else if (pct >= 60) {
+    gfb.innerHTML = `<span style="color:var(--gold-light);font-weight:600;">${correct}/${textItems.length} corretos (${pct}%).</span> Bom trabalho! Revise os itens marcados em vermelho.`;
+  } else {
+    gfb.innerHTML = `<span class="wrong-answer">${correct}/${textItems.length} corretos.</span> Vale revisar as regras da teoria antes de tentar novamente.`;
+  }
+}
+
+// Add progress for text section
+function addTextProgress() {
+  const main = document.querySelector('main');
+  const textSection = document.getElementById('text-exercise').closest('.blank-container');
+  const progressDiv = document.createElement('div');
+  progressDiv.className = 'section-progress';
+  progressDiv.innerHTML = `<div class="progress-track"><div class="progress-fill" id="p5-fill"></div></div><div class="progress-label" id="p5-label">0 / ${textItems.length}</div>`;
+  textSection.insertBefore(progressDiv, textSection.firstChild);
+}
+
+// ════════════════════════════════════════════
+// INIT
+// ════════════════════════════════════════════
+buildSection(s1Data, 'section1', 1);
+buildSection(s2Data, 'section2', 2);
+buildSection(s3Data, 'section3', 3);
+buildSection(s4Data, 'section4', 4);
+buildText();
+addTextProgress();
+
+// Init total
+document.getElementById('total-questions').textContent = '0';
+</script>
+</body>
+</html>

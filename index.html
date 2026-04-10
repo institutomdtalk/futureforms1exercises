@@ -406,7 +406,7 @@ footer::before {
   <div class="hero-geo hero-geo--ring"></div>
   <div class="hero-geo hero-geo--diamond"></div>
   <div class="hero-inner">
-    <p class="hero-overline">Instituto MD Talk · Grammar Series · B1–B2</p>
+    <p class="hero-overline">Instituto MD Talk · Grammar Series · A1–C2</p>
     <h1 class="hero-title">Future Forms <em>I</em><br>Hora de Praticar</h1>
     <div class="hero-divider"></div>
     <p class="hero-desc">Exercícios com correção em tempo real — going to, will, shall e present continuous futuro.</p>
@@ -511,67 +511,327 @@ footer::before {
       +55 14 99775-8941
     </a>
   </div>
-  <p class="footer-copy">Future Forms I · Grammar Series · B1–B2 &nbsp;&#183;&nbsp; 2026</p>
+  <p class="footer-copy">Future Forms I · Grammar Series · A1–C2 &nbsp;&#183;&nbsp; 2026</p>
 </footer>
 
 <script>
 // ════════════════════════════════════════════
 // DATA
 // ════════════════════════════════════════════
+
+// EX 1 — answers shuffled (no predictable pattern)
 const s1Data = [
-  { sentence: "I<strong>'m presenting</strong> my research at the conference next Monday.", options: ["Intenção", "Compromisso"], answer: 1, explanation: "<span class='wrong-label'>Atenção!</span> <strong>I'm presenting next Monday</strong> é um <strong>compromisso</strong> — o evento está agendado, há um horário, uma organização e outras pessoas esperando por você. O verbo no -ing com expressão de tempo futuro indica exatamente isso.", explanation_correct: "<span class='correct-label'>Correto!</span> <strong>I'm presenting next Monday</strong> é um <strong>compromisso</strong>: o evento já está marcado, com hora, local e outras pessoas envolvidas." },
-  { sentence: "She<strong>'s going to</strong> review all the lab results before discharge.", options: ["Intenção", "Compromisso"], answer: 0, explanation: "<span class='wrong-label'>Atenção!</span> <strong>Going to</strong> expressa uma <strong>intenção</strong> — ela decidiu fazer isso, mas não há um horário marcado com outra pessoa. É um plano pessoal.", explanation_correct: "<span class='correct-label'>Correto!</span> <strong>Going to</strong> indica <strong>intenção</strong>: decisão interna, sem compromisso com outra parte." },
-  { sentence: "We<strong>'re meeting</strong> with the ethics committee on Thursday at 2 PM.", options: ["Intenção", "Compromisso"], answer: 1, explanation: "<span class='wrong-label'>Atenção!</span> Horário marcado, local definido, outras partes envolvidas — isso é <strong>compromisso</strong>, não intenção pessoal.", explanation_correct: "<span class='correct-label'>Correto!</span> Reunião com comitê, dia e hora definidos: <strong>compromisso</strong>. O -ing com tempo futuro é a escolha certa." },
-  { sentence: "I<strong>'m going to</strong> read more about pulmonary fibrosis this week.", options: ["Intenção", "Compromisso"], answer: 0, explanation: "<span class='wrong-label'>Atenção!</span> Ler por conta própria é um plano pessoal — nenhuma outra parte envolvida. Isso é <strong>intenção</strong>.", explanation_correct: "<span class='correct-label'>Correto!</span> Plano pessoal sem outra parte esperando: <strong>intenção</strong> com <em>going to</em>." },
-  { sentence: "The patient<strong>'s seeing</strong> the oncologist tomorrow morning.", options: ["Intenção", "Compromisso"], answer: 1, explanation: "<span class='wrong-label'>Atenção!</span> Consulta marcada — há um médico, um horário e uma clínica aguardando. Isso é <strong>compromisso</strong>.", explanation_correct: "<span class='correct-label'>Correto!</span> Consulta agendada com profissional de saúde = <strong>compromisso</strong>." },
-  { sentence: "I<strong>'m going to</strong> start exercising more regularly.", options: ["Intenção", "Compromisso"], answer: 0, explanation: "<span class='wrong-label'>Atenção!</span> Sem horário específico, sem outra pessoa envolvida: <strong>intenção</strong> pura.", explanation_correct: "<span class='correct-label'>Correto!</span> Plano pessoal sem outra parte = <strong>intenção</strong>." },
-  { sentence: "She<strong>'s flying</strong> to London for the symposium next week.", options: ["Intenção", "Compromisso"], answer: 1, explanation: "<span class='wrong-label'>Atenção!</span> Voo marcado, simpósio registrado — outras partes confirmadas. É <strong>compromisso</strong>. <em>I'm going to fly</em> sugeriria que ainda não comprou a passagem.", explanation_correct: "<span class='correct-label'>Correto!</span> Voo comprado, simpósio inscrito: <strong>compromisso</strong> concreto com -ing." },
-  { sentence: "He<strong>'s going to</strong> ask for a second opinion.", options: ["Intenção", "Compromisso"], answer: 0, explanation: "<span class='wrong-label'>Atenção!</span> Decisão interna ainda — nenhuma consulta foi marcada. Isso é <strong>intenção</strong>.", explanation_correct: "<span class='correct-label'>Correto!</span> Decisão tomada, mas ainda não agendada: <strong>intenção</strong>." }
+  {
+    sentence: "She<strong>'s going to</strong> reorganize her entire wardrobe this weekend.",
+    options: ["Intenção", "Compromisso"], answer: 0,
+    explanation: "<span class='wrong-label'>Atenção!</span> Reorganizar o guarda-roupa é um plano pessoal — nenhuma outra parte está envolvida ou esperando. Isso é <strong>intenção</strong>: decisão tomada, mas sem compromisso com ninguém.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Plano pessoal sem outra parte envolvida = <strong>intenção</strong> com <em>going to</em>."
+  },
+  {
+    sentence: "We<strong>'re having</strong> dinner with the Martins on Saturday at 8 PM.",
+    options: ["Intenção", "Compromisso"], answer: 1,
+    explanation: "<span class='wrong-label'>Atenção!</span> Jantar marcado com hora e pessoas definidas — os Martins estão esperando. Isso é <strong>compromisso</strong>, não intenção.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Jantar agendado com outras pessoas: <strong>compromisso</strong> com -ing + tempo futuro."
+  },
+  {
+    sentence: "I<strong>'m going to</strong> finally read that novel I bought six months ago.",
+    options: ["Intenção", "Compromisso"], answer: 0,
+    explanation: "<span class='wrong-label'>Atenção!</span> Ler um livro por conta própria é um plano pessoal — mesmo com certeza de que vai fazer, ainda é só <strong>intenção</strong>. Certeza subjetiva não muda a estrutura.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Decisão tomada, sem outra parte esperando: <strong>intenção</strong>."
+  },
+  {
+    sentence: "He<strong>'s flying</strong> to Tokyo for the conference next Tuesday.",
+    options: ["Intenção", "Compromisso"], answer: 1,
+    explanation: "<span class='wrong-label'>Atenção!</span> Voo comprado, conferência registrada — outras partes confirmadas. Isso é <strong>compromisso</strong>. Dizer <em>I'm going to fly</em> sugeriria que ainda não comprou a passagem.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Voo marcado, inscrição confirmada: <strong>compromisso</strong> concreto."
+  },
+  {
+    sentence: "They<strong>'re going to</strong> move to a bigger apartment next year.",
+    options: ["Intenção", "Compromisso"], answer: 0,
+    explanation: "<span class='wrong-label'>Atenção!</span> Mudança de apartamento ainda não foi marcada com nenhuma imobiliária ou data definida — é um plano pessoal, uma <strong>intenção</strong>.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Plano pessoal sem data ou contrato: <strong>intenção</strong>."
+  },
+  {
+    sentence: "Laura<strong>'s meeting</strong> her lawyer on Monday morning.",
+    options: ["Intenção", "Compromisso"], answer: 1,
+    explanation: "<span class='wrong-label'>Atenção!</span> Reunião com advogado marcada para segunda de manhã — o advogado estará esperando. Isso é <strong>compromisso</strong>.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Reunião agendada com outra parte: <strong>compromisso</strong>."
+  },
+  {
+    sentence: "I<strong>'m going to</strong> start learning how to cook Italian food.",
+    options: ["Intenção", "Compromisso"], answer: 0,
+    explanation: "<span class='wrong-label'>Atenção!</span> Decisão pessoal sem curso marcado, sem instrutor esperando — pura <strong>intenção</strong>.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Decisão interna sem outra parte envolvida: <strong>intenção</strong>."
+  },
+  {
+    sentence: "We<strong>'re seeing</strong> that new exhibition at the museum this Friday.",
+    options: ["Intenção", "Compromisso"], answer: 1,
+    explanation: "<span class='wrong-label'>Atenção!</span> Visita à exposição marcada para sexta, com outro(s) acompanhante(s) — outras partes estão envolvidas e esperando. <strong>Compromisso</strong>.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Programa agendado com outras pessoas e dia definido: <strong>compromisso</strong>."
+  }
 ];
 
+// EX 2 — includes "previsão por opinião" as 5th option
 const s2Data = [
-  { sentence: "You look exhausted — <strong>I'll get you a coffee.</strong>", options: ["Oferta", "Promessa", "Fato futuro", "Decisão instantânea"], answer: 0, explanation: "<span class='wrong-label'>Atenção!</span> Ao ver alguém cansado, você decide na hora ajudar — não havia planejamento. Isso é <strong>oferta espontânea</strong>.", explanation_correct: "<span class='correct-label'>Correto!</span> Percepção de necessidade → reação imediata: <strong>oferta</strong> com <em>will</em>." },
-  { sentence: "<strong>I will always support you</strong> through this treatment.", options: ["Oferta", "Promessa", "Fato futuro", "Decisão instantânea"], answer: 1, explanation: "<span class='wrong-label'>Atenção!</span> <em>Always</em> + comprometimento emocional = <strong>promessa</strong>. Há peso pessoal e moral.", explanation_correct: "<span class='correct-label'>Correto!</span> Comprometimento emocional firme = <strong>promessa</strong>." },
-  { sentence: "The medication <strong>will take effect</strong> within 30 minutes.", options: ["Oferta", "Promessa", "Fato futuro", "Decisão instantânea"], answer: 2, explanation: "<span class='wrong-label'>Atenção!</span> Processo biológico — não depende da intenção de ninguém. É um <strong>fato futuro</strong> inevitável.", explanation_correct: "<span class='correct-label'>Correto!</span> Consequência farmacológica natural = <strong>fato futuro</strong>." },
-  { sentence: "The menu? Oh, <strong>I'll have the grilled salmon</strong>, please.", options: ["Oferta", "Promessa", "Fato futuro", "Decisão instantânea"], answer: 3, explanation: "<span class='wrong-label'>Atenção!</span> Escolha feita no momento, no restaurante — sem planejamento anterior. <strong>Decisão instantânea</strong>.", explanation_correct: "<span class='correct-label'>Correto!</span> Escolha feita agora, sem plano prévio: <strong>decisão instantânea</strong>." },
-  { sentence: "<strong>I'll send you</strong> the discharge summary as soon as it's ready.", options: ["Oferta", "Promessa", "Fato futuro", "Decisão instantânea"], answer: 1, explanation: "<span class='wrong-label'>Atenção!</span> Comprometimento específico com outra pessoa — uma expectativa foi criada. Isso é <strong>promessa</strong>.", explanation_correct: "<span class='correct-label'>Correto!</span> Comprometimento com expectativa criada = <strong>promessa</strong>." },
-  { sentence: "Wait — the printer is out of paper? <strong>I'll grab some</strong> from the supply room.", options: ["Oferta", "Promessa", "Fato futuro", "Decisão instantânea"], answer: 3, explanation: "<span class='wrong-label'>Atenção!</span> Descobriu o problema agora e reagiu imediatamente — nenhum plano anterior. <strong>Decisão instantânea</strong>.", explanation_correct: "<span class='correct-label'>Correto!</span> Reação imediata a novo problema: <strong>decisão instantânea</strong>." },
-  { sentence: "Resistance to antibiotics <strong>will become</strong> one of the biggest health crises of this century.", options: ["Oferta", "Promessa", "Fato futuro", "Decisão instantânea"], answer: 2, explanation: "<span class='wrong-label'>Atenção!</span> Tendência global inevitável — fora do controle individual. <strong>Fato futuro</strong>.", explanation_correct: "<span class='correct-label'>Correto!</span> Processo global, independente de intenção: <strong>fato futuro</strong>." },
-  { sentence: "<strong>I'll never tell</strong> anyone what you just told me.", options: ["Oferta", "Promessa", "Fato futuro", "Decisão instantânea"], answer: 1, explanation: "<span class='wrong-label'>Atenção!</span> Comprometimento pessoal e moral de guardar segredo: <strong>promessa</strong>.", explanation_correct: "<span class='correct-label'>Correto!</span> Comprometimento moral de confidencialidade = <strong>promessa</strong>." }
+  {
+    sentence: "The café is closed? <strong>I'll make</strong> coffee at home then.",
+    options: ["Oferta", "Promessa", "Fato futuro", "Decisão instantânea", "Previsão por opinião"],
+    answer: 3,
+    explanation: "<span class='wrong-label'>Atenção!</span> A pessoa descobriu o problema agora e reagiu na hora — não havia plano anterior. Isso é <strong>decisão instantânea</strong>.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Reação imediata a uma situação nova: <strong>decisão instantânea</strong>."
+  },
+  {
+    sentence: "<strong>I will always be</strong> there for you, no matter what.",
+    options: ["Oferta", "Promessa", "Fato futuro", "Decisão instantânea", "Previsão por opinião"],
+    answer: 1,
+    explanation: "<span class='wrong-label'>Atenção!</span> <em>Always</em> + comprometimento emocional firme = <strong>promessa</strong>. Há peso pessoal e moral — uma expectativa foi criada.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Comprometimento emocional firme e incondicional = <strong>promessa</strong>."
+  },
+  {
+    sentence: "I think this movie <strong>will win</strong> the award this year.",
+    options: ["Oferta", "Promessa", "Fato futuro", "Decisão instantânea", "Previsão por opinião"],
+    answer: 4,
+    explanation: "<span class='wrong-label'>Atenção!</span> <em>I think</em> + estimativa pessoal sem evidência concreta visível agora = <strong>previsão por opinião</strong> com <em>will</em>.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> <em>I think</em> + estimativa = <strong>previsão por opinião</strong>."
+  },
+  {
+    sentence: "You look tired — <strong>I'll drive</strong> you home.",
+    options: ["Oferta", "Promessa", "Fato futuro", "Decisão instantânea", "Previsão por opinião"],
+    answer: 0,
+    explanation: "<span class='wrong-label'>Atenção!</span> Ao perceber que alguém está cansado, o falante espontaneamente se oferece para ajudar. Isso é <strong>oferta</strong>, não decisão instantânea — a diferença está no foco: oferta é para o outro; decisão instantânea é para si mesmo.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Percepção de necessidade alheia → oferta espontânea."
+  },
+  {
+    sentence: "The sun <strong>will set</strong> at 6:43 PM tomorrow.",
+    options: ["Oferta", "Promessa", "Fato futuro", "Decisão instantânea", "Previsão por opinião"],
+    answer: 2,
+    explanation: "<span class='wrong-label'>Atenção!</span> O pôr do sol independe de qualquer intenção humana — é um evento natural e inevitável. <strong>Fato futuro</strong>.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Evento natural inevitável, fora do controle humano: <strong>fato futuro</strong>."
+  },
+  {
+    sentence: "<strong>I'll call you</strong> as soon as I land.",
+    options: ["Oferta", "Promessa", "Fato futuro", "Decisão instantânea", "Previsão por opinião"],
+    answer: 1,
+    explanation: "<span class='wrong-label'>Atenção!</span> Comprometimento específico com outra pessoa — uma expectativa foi criada e deve ser cumprida. Isso é <strong>promessa</strong>.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Comprometimento com expectativa criada: <strong>promessa</strong>."
+  },
+  {
+    sentence: "Technology <strong>will change</strong> the way we work completely in the next decade.",
+    options: ["Oferta", "Promessa", "Fato futuro", "Decisão instantânea", "Previsão por opinião"],
+    answer: 4,
+    explanation: "<span class='wrong-label'>Atenção!</span> Estimativa sobre o futuro baseada em julgamento pessoal ou tendência observada — sem evidência concreta e imediata. <strong>Previsão por opinião</strong>.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Estimativa sobre o futuro sem evidência imediata: <strong>previsão por opinião</strong>."
+  },
+  {
+    sentence: "Can you hold this for a second? <strong>I'll open</strong> the door.",
+    options: ["Oferta", "Promessa", "Fato futuro", "Decisão instantânea", "Previsão por opinião"],
+    answer: 3,
+    explanation: "<span class='wrong-label'>Atenção!</span> Decisão tomada no momento, em resposta à situação — não havia plano de abrir a porta antes. <strong>Decisão instantânea</strong>.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Resposta imediata à situação: <strong>decisão instantânea</strong>."
+  }
 ];
 
+// EX 3 — options WITHOUT "(going to)" or "(will)" labels
 const s3Data = [
-  { sentence: "Look at his oxygen saturation — he<strong>'s going to</strong> need intubation.", options: ["Previsão por evidência (going to)", "Previsão por opinião (will)"], answer: 0, explanation: "<span class='wrong-label'>Atenção!</span> Saturação baixa visível no monitor = evidência concreta imediata. Não é opinião — é reação a dado clínico. Use <strong>going to</strong>.", explanation_correct: "<span class='correct-label'>Correto!</span> Dado clínico visível → desfecho previsto: <strong>evidência</strong> → <em>going to</em>." },
-  { sentence: "I think the new protocol <strong>will reduce</strong> hospital-acquired infections significantly.", options: ["Previsão por evidência (going to)", "Previsão por opinião (will)"], answer: 1, explanation: "<span class='wrong-label'>Atenção!</span> <em>I think</em> = marcador de opinião. O falante está estimando, não observando uma evidência presente. Use <strong>will</strong>.", explanation_correct: "<span class='correct-label'>Correto!</span> <em>I think</em> + estimativa = <strong>previsão por opinião</strong> com <em>will</em>." },
-  { sentence: "Dark clouds everywhere — it<strong>'s going to</strong> storm.", options: ["Previsão por evidência (going to)", "Previsão por opinião (will)"], answer: 0, explanation: "<span class='wrong-label'>Atenção!</span> Nuvens escuras são evidência visível agora. Consequência direta do que se observa: use <strong>going to</strong>.", explanation_correct: "<span class='correct-label'>Correto!</span> Evidência visual presente → previsão com <strong>going to</strong>." },
-  { sentence: "Researchers believe this compound <strong>will</strong> eventually <strong>replace</strong> traditional chemotherapy.", options: ["Previsão por evidência (going to)", "Previsão por opinião (will)"], answer: 1, explanation: "<span class='wrong-label'>Atenção!</span> <em>Researchers believe</em> = crença, não evidência imediata. Isso é <strong>previsão por opinião</strong>.", explanation_correct: "<span class='correct-label'>Correto!</span> Crença científica, não evidência direta: <strong>opinião</strong> → <em>will</em>." },
-  { sentence: "He<strong>'s going to</strong> faint — look, he's already losing his balance.", options: ["Previsão por evidência (going to)", "Previsão por opinião (will)"], answer: 0, explanation: "<span class='wrong-label'>Atenção!</span> Perder o equilíbrio é evidência visível e imediata. Observação clínica direta, não opinião.", explanation_correct: "<span class='correct-label'>Correto!</span> Sinal clínico presente e visível → <strong>evidência</strong> → <em>going to</em>." },
-  { sentence: "I don't think this patient <strong>will</strong> respond well to immunotherapy.", options: ["Previsão por evidência (going to)", "Previsão por opinião (will)"], answer: 1, explanation: "<span class='wrong-label'>Atenção!</span> Julgamento clínico sem dado imediato observado. <em>I don't think</em> = opinião.", explanation_correct: "<span class='correct-label'>Correto!</span> Julgamento clínico sem evidência concreta = <strong>opinião</strong> → <em>will</em>." },
-  { sentence: "The test results are terrible — she<strong>'s going to</strong> need surgery.", options: ["Previsão por evidência (going to)", "Previsão por opinião (will)"], answer: 0, explanation: "<span class='wrong-label'>Atenção!</span> Resultados ruins em mãos = evidência concreta. Consequência direta do que foi observado.", explanation_correct: "<span class='correct-label'>Correto!</span> Resultados como evidência concreta → previsão com <strong>going to</strong>." }
+  {
+    sentence: "Look at those dark clouds — it<strong>'s going to</strong> pour.",
+    options: ["Previsão por evidência", "Previsão por opinião"],
+    answer: 0,
+    explanation: "<span class='wrong-label'>Atenção!</span> Nuvens escuras são evidência visível agora — a chuva é consequência direta do que se observa no presente. Use <em>going to</em> quando há algo concreto e imediato indicando o desfecho.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Evidência visual concreta e presente → <strong>previsão por evidência</strong> com <em>going to</em>."
+  },
+  {
+    sentence: "I think electric cars <strong>will replace</strong> petrol vehicles within twenty years.",
+    options: ["Previsão por evidência", "Previsão por opinião"],
+    answer: 1,
+    explanation: "<span class='wrong-label'>Atenção!</span> <em>I think</em> = marcador claro de julgamento pessoal. Não há evidência concreta e visível no presente — é uma estimativa baseada em opinião.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> <em>I think</em> + estimativa pessoal = <strong>previsão por opinião</strong> com <em>will</em>."
+  },
+  {
+    sentence: "The economy <strong>will probably improve</strong> in the second half of the year.",
+    options: ["Previsão por evidência", "Previsão por opinião"],
+    answer: 1,
+    explanation: "<span class='wrong-label'>Atenção!</span> <em>Probably</em> + estimativa sem dado imediato observável agora = <strong>previsão por opinião</strong>. Não há evidência concreta visível no momento da fala.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> <em>Probably</em> + julgamento sem evidência presente = <strong>previsão por opinião</strong>."
+  },
+  {
+    sentence: "She<strong>'s going to</strong> miss her flight — the traffic is completely stopped.",
+    options: ["Previsão por evidência", "Previsão por opinião"],
+    answer: 0,
+    explanation: "<span class='wrong-label'>Atenção!</span> O trânsito parado é uma evidência concreta e visível agora. O desfecho (perder o voo) é consequência direta do que se observa no presente.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Evidência concreta (trânsito parado) → desfecho previsto: <strong>previsão por evidência</strong>."
+  },
+  {
+    sentence: "Experts believe renewable energy <strong>will power</strong> most of the world by 2050.",
+    options: ["Previsão por evidência", "Previsão por opinião"],
+    answer: 1,
+    explanation: "<span class='wrong-label'>Atenção!</span> <em>Experts believe</em> = crença e estimativa, mesmo que embasada. Não é uma evidência imediata e observável. <strong>Previsão por opinião</strong>.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Crença de especialistas sem evidência imediata visível: <strong>previsão por opinião</strong>."
+  },
+  {
+    sentence: "He<strong>'s going to</strong> drop that — look, his hands are shaking.",
+    options: ["Previsão por evidência", "Previsão por opinião"],
+    answer: 0,
+    explanation: "<span class='wrong-label'>Atenção!</span> Mãos tremendo são evidência visível e imediata. Você está observando o sinal e prevendo a consequência — não é opinião.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Sinal físico visível agora → <strong>previsão por evidência</strong>."
+  },
+  {
+    sentence: "I don't think they <strong>will accept</strong> the offer.",
+    options: ["Previsão por evidência", "Previsão por opinião"],
+    answer: 1,
+    explanation: "<span class='wrong-label'>Atenção!</span> <em>I don't think</em> = julgamento pessoal, sem dado concreto observável no presente. <strong>Previsão por opinião</strong>.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Julgamento pessoal sem evidência concreta presente: <strong>previsão por opinião</strong>."
+  }
 ];
 
+// EX 4 — all options WITHOUT parentheses
 const s4Data = [
-  { sentence: "<strong>Shall I</strong> call the patient's family now?", options: ["Oferta (shall)", "Sugestão (shall)", "Intenção (going to)", "Promessa (will)"], answer: 0, explanation: "<span class='wrong-label'>Atenção!</span> <em>Shall I</em> = oferta formal: o falante se oferece para fazer algo por alguém. Mais cortês que <em>Do you want me to…?</em>", explanation_correct: "<span class='correct-label'>Correto!</span> <em>Shall I</em> = <strong>oferta formal</strong> com shall." },
-  { sentence: "I<strong>'m operating</strong> on two patients tomorrow — I can't reschedule.", options: ["Compromisso (-ing)", "Intenção (going to)", "Decisão instantânea (will)", "Fato futuro (will)"], answer: 0, explanation: "<span class='wrong-label'>Atenção!</span> Cirurgias agendadas com pacientes e equipe: <strong>compromisso</strong> concreto com -ing + tempo futuro.", explanation_correct: "<span class='correct-label'>Correto!</span> Cirurgia agendada com outras partes: <strong>compromisso</strong>." },
-  { sentence: "<strong>Shall we</strong> grab lunch after the ward round?", options: ["Sugestão (shall)", "Oferta (shall)", "Decisão instantânea (will)", "Intenção (going to)"], answer: 0, explanation: "<span class='wrong-label'>Atenção!</span> <em>Shall we</em> = sugestão na forma de pergunta. Diferente de <em>let's</em>, que propõe sem perguntar.", explanation_correct: "<span class='correct-label'>Correto!</span> <em>Shall we</em> = <strong>sugestão como pergunta</strong>." },
-  { sentence: "She<strong>'s going to</strong> apply for the residency program in São Paulo.", options: ["Intenção (going to)", "Compromisso (-ing)", "Previsão por opinião (will)", "Promessa (will)"], answer: 0, explanation: "<span class='wrong-label'>Atenção!</span> Decisão tomada, mas sem inscrição feita ou compromisso com outra parte: <strong>intenção</strong>.", explanation_correct: "<span class='correct-label'>Correto!</span> Decisão pessoal sem outra parte envolvida: <strong>intenção</strong>." },
-  { sentence: "Antibiotic resistance <strong>will</strong> inevitably <strong>increase</strong> without coordinated global action.", options: ["Fato futuro (will)", "Promessa (will)", "Oferta (will)", "Intenção (going to)"], answer: 0, explanation: "<span class='wrong-label'>Atenção!</span> Processo global inevitável, fora do controle individual: <strong>fato futuro</strong>.", explanation_correct: "<span class='correct-label'>Correto!</span> Tendência global independente = <strong>fato futuro</strong>." },
-  { sentence: "The BP just dropped to 80/50 — <strong>I'll push</strong> a fluid bolus now.", options: ["Decisão instantânea (will)", "Promessa (will)", "Oferta (will)", "Compromisso (-ing)"], answer: 0, explanation: "<span class='wrong-label'>Atenção!</span> Dado novo → reação imediata sem plano anterior: <strong>decisão instantânea</strong>.", explanation_correct: "<span class='correct-label'>Correto!</span> Reação imediata a dado clínico novo: <strong>decisão instantânea</strong>." },
-  { sentence: "I think patients <strong>will</strong> generally <strong>prefer</strong> the new outpatient model.", options: ["Previsão por opinião (will)", "Previsão por evidência (going to)", "Fato futuro (will)", "Intenção (going to)"], answer: 0, explanation: "<span class='wrong-label'>Atenção!</span> <em>I think</em> + estimativa sem evidência imediata: <strong>previsão por opinião</strong>.", explanation_correct: "<span class='correct-label'>Correto!</span> Julgamento pessoal sem evidência presente = <strong>previsão por opinião</strong>." },
-  { sentence: "You look cold — <strong>I'll turn</strong> the heating up.", options: ["Oferta (will)", "Promessa (will)", "Decisão instantânea (will)", "Fato futuro (will)"], answer: 0, explanation: "<span class='wrong-label'>Atenção!</span> Percepção de necessidade alheia → oferta espontânea. Isso é <strong>oferta</strong>, não decisão instantânea.", explanation_correct: "<span class='correct-label'>Correto!</span> Necessidade observada → <strong>oferta</strong> espontânea com <em>will</em>." },
-  { sentence: "<strong>I will</strong> always keep your medical information confidential.", options: ["Promessa (will)", "Fato futuro (will)", "Oferta (will)", "Intenção (going to)"], answer: 0, explanation: "<span class='wrong-label'>Atenção!</span> Comprometimento ético com o paciente, reforçado por <em>always</em>: <strong>promessa</strong>.", explanation_correct: "<span class='correct-label'>Correto!</span> Comprometimento ético pessoal = <strong>promessa</strong>." },
-  { sentence: "His vitals are deteriorating fast — he<strong>'s going to</strong> crash.", options: ["Previsão por evidência (going to)", "Previsão por opinião (will)", "Fato futuro (will)", "Intenção (going to)"], answer: 0, explanation: "<span class='wrong-label'>Atenção!</span> Piora dos sinais vitais = evidência clínica visível agora. Não é opinião — é observação direta.", explanation_correct: "<span class='correct-label'>Correto!</span> Evidência presente e concreta → <strong>going to</strong>." }
+  {
+    sentence: "<strong>Shall I</strong> get you another cup of tea?",
+    options: ["Oferta com shall", "Sugestão com shall", "Intenção", "Promessa"],
+    answer: 0,
+    explanation: "<span class='wrong-label'>Atenção!</span> <em>Shall I</em> é a estrutura de <strong>oferta com shall</strong>: o falante se oferece para fazer algo por alguém, de forma cortês e formal.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> <em>Shall I</em> = oferta cortês e formal com shall."
+  },
+  {
+    sentence: "I<strong>'m having</strong> lunch with a client on Thursday — it's already booked.",
+    options: ["Compromisso", "Intenção", "Fato futuro", "Decisão instantânea"],
+    answer: 0,
+    explanation: "<span class='wrong-label'>Atenção!</span> Almoço marcado com cliente, dia definido — outra pessoa está esperando. Isso é <strong>compromisso</strong> com -ing + tempo futuro.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Almoço agendado com outra parte: <strong>compromisso</strong>."
+  },
+  {
+    sentence: "<strong>Shall we</strong> try that new restaurant downtown?",
+    options: ["Sugestão com shall", "Oferta com shall", "Decisão instantânea", "Intenção"],
+    answer: 0,
+    explanation: "<span class='wrong-label'>Atenção!</span> <em>Shall we</em> é sugestão na forma de pergunta — você propõe e abre espaço para a outra pessoa responder. Diferente de <em>let's</em>, que impõe sem perguntar.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> <em>Shall we</em> = sugestão como pergunta, abrindo espaço para resposta."
+  },
+  {
+    sentence: "She<strong>'s going to</strong> take a sabbatical year to travel.",
+    options: ["Intenção", "Compromisso", "Previsão por opinião", "Fato futuro"],
+    answer: 0,
+    explanation: "<span class='wrong-label'>Atenção!</span> Decisão tomada, mas sem passagem comprada ou plano confirmado com outra parte. É <strong>intenção</strong> pessoal.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Decisão pessoal ainda não confirmada com nenhuma outra parte: <strong>intenção</strong>."
+  },
+  {
+    sentence: "The train <strong>will arrive</strong> at platform 3 at 14:22.",
+    options: ["Fato futuro", "Promessa", "Oferta", "Intenção"],
+    answer: 0,
+    explanation: "<span class='wrong-label'>Atenção!</span> Horário de trem é um evento que ocorre independentemente da intenção de qualquer pessoa. <strong>Fato futuro</strong>.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Evento programado independente da intenção humana: <strong>fato futuro</strong>."
+  },
+  {
+    sentence: "Oh, you forgot your umbrella? <strong>I'll lend</strong> you mine.",
+    options: ["Oferta", "Promessa", "Decisão instantânea", "Fato futuro"],
+    answer: 0,
+    explanation: "<span class='wrong-label'>Atenção!</span> Ao perceber que a outra pessoa esqueceu o guarda-chuva, o falante espontaneamente se oferece. <strong>Oferta</strong> — o foco é na necessidade da outra pessoa.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Percepção de necessidade alheia → <strong>oferta</strong> espontânea."
+  },
+  {
+    sentence: "I believe this approach <strong>will save</strong> us a lot of time.",
+    options: ["Previsão por opinião", "Previsão por evidência", "Fato futuro", "Promessa"],
+    answer: 0,
+    explanation: "<span class='wrong-label'>Atenção!</span> <em>I believe</em> + estimativa sem dado imediato visível = <strong>previsão por opinião</strong>.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Crença pessoal sem evidência imediata: <strong>previsão por opinião</strong>."
+  },
+  {
+    sentence: "There's no milk left — <strong>I'll go</strong> to the shop.",
+    options: ["Decisão instantânea", "Intenção", "Compromisso", "Oferta"],
+    answer: 0,
+    explanation: "<span class='wrong-label'>Atenção!</span> A pessoa descobriu que não há leite agora e decidiu na hora ir à loja. Sem plano anterior — <strong>decisão instantânea</strong>.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Decisão tomada no exato momento da fala: <strong>decisão instantânea</strong>."
+  },
+  {
+    sentence: "<strong>I will</strong> never forget what you did for me.",
+    options: ["Promessa", "Fato futuro", "Oferta", "Decisão instantânea"],
+    answer: 0,
+    explanation: "<span class='wrong-label'>Atenção!</span> Comprometimento emocional pessoal com outra pessoa. <em>Never</em> reforça o vínculo moral. <strong>Promessa</strong>.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Comprometimento emocional pessoal: <strong>promessa</strong>."
+  },
+  {
+    sentence: "The package is getting wet — it<strong>'s going to</strong> be ruined.",
+    options: ["Previsão por evidência", "Previsão por opinião", "Fato futuro", "Intenção"],
+    answer: 0,
+    explanation: "<span class='wrong-label'>Atenção!</span> A encomenda molhando é evidência visível e imediata do estrago iminente — não é opinião, é observação direta.",
+    explanation_correct: "<span class='correct-label'>Correto!</span> Evidência concreta e visível agora → <strong>previsão por evidência</strong>."
+  }
 ];
 
+// EX 5 — coherent non-medical narrative text
 const textItems = [
-  { before: "Dr. Carvalho ", hint: "(have / compromisso)", after: " a conference call with the specialist team", hint2: " at 9 AM tomorrow.", answer: "is having", accepted: ["is having"], note: "<em>Is having</em> — compromisso já agendado com outros profissionais." },
-  { before: "She ", hint: "(present / intenção)", after: " a new paper on sepsis protocols at the next symposium,", hint2: " but she hasn't registered yet.", answer: "is going to present", accepted: ["is going to present", "going to present"], note: "<em>Is going to present</em> — intenção decidida, sem inscrição confirmada." },
-  { before: "\"Don't worry — ", hint: "(explain / promessa)", after: " the diagnosis to your family", hint2: " personally,\" the doctor said.", answer: "I'll explain", accepted: ["i'll explain", "i will explain", "ill explain"], note: "<em>I'll explain</em> — promessa direta ao paciente." },
-  { before: "Look at those test results — the inflammation markers are extremely high. He ", hint: "(need / evidência)", after: " aggressive treatment", hint2: " immediately.", answer: "is going to need", accepted: ["is going to need", "going to need"], note: "<em>Is going to need</em> — evidência concreta (resultados) → previsão imediata." },
-  { before: "The nurse said: \"", hint: "(take / oferta shall)", after: " your temperature now,", hint2: " Dr. Lima?\"", answer: "Shall I take", accepted: ["shall i take", "shall i"], note: "<em>Shall I take</em> — oferta formal com <em>shall</em>." },
-  { before: "The new hospital wing ", hint: "(open / fato futuro)", after: " in March.", hint2: " Nothing will change that.", answer: "will open", accepted: ["will open"], note: "<em>Will open</em> — fato futuro fora do controle individual." },
-  { before: "Experts believe telemedicine ", hint: "(transform / opinião)", after: " healthcare in Brazil", hint2: " over the next decade.", answer: "will transform", accepted: ["will transform"], note: "<em>Will transform</em> — previsão por opinião de especialistas." },
-  { before: "\"", hint: "(order / sugestão shall)", after: " sushi for the team meeting?", hint2: "\" asked the coordinator.", answer: "Shall we order", accepted: ["shall we order", "shall we"], note: "<em>Shall we order</em> — sugestão como pergunta. <em>Let's</em> seria proposta, não pergunta." }
+  {
+    before: "Sophie and Marcus ",
+    hint: "(get married / compromisso)",
+    after: " at the vineyard on the 14th of September",
+    hint2: " — the venue is booked and the guests are invited.",
+    answer: "are getting married",
+    accepted: ["are getting married"],
+    note: "<em>Are getting married</em> — compromisso concreto: data, local e convidados já confirmados."
+  },
+  {
+    before: "Marcus ",
+    hint: "(learn / intenção)",
+    after: " to make his own pasta before the wedding",
+    hint2: ", though he hasn't signed up for a class yet.",
+    answer: "is going to learn",
+    accepted: ["is going to learn", "going to learn"],
+    note: "<em>Is going to learn</em> — intenção decidida, mas sem curso marcado com outra parte."
+  },
+  {
+    before: "\"Don't worry about the flowers — ",
+    hint: "(handle / promessa)",
+    after: " all the arrangements",
+    hint2: " myself,\" said Sophie's mother.",
+    answer: "I'll handle",
+    accepted: ["i'll handle", "i will handle"],
+    note: "<em>I'll handle</em> — promessa direta: comprometimento com outra pessoa, expectativa criada."
+  },
+  {
+    before: "Look at those clouds gathering over the hills — the ceremony ",
+    hint: "(move / evidência)",
+    after: " indoors",
+    hint2: " if they don't clear.",
+    answer: "is going to move",
+    accepted: ["is going to move", "going to move"],
+    note: "<em>Is going to move</em> — evidência concreta visível (nuvens) indica o desfecho imediato."
+  },
+  {
+    before: "The guests are starting to arrive — ",
+    hint: "(open / oferta shall)",
+    after: " the champagne",
+    hint2: " now?",
+    answer: "Shall I open",
+    accepted: ["shall i open", "shall i"],
+    note: "<em>Shall I open</em> — oferta formal e cortês com <em>shall</em>."
+  },
+  {
+    before: "The ceremony ",
+    hint: "(begin / fato futuro)",
+    after: " at exactly 4 PM",
+    hint2: " — it's on the programme.",
+    answer: "will begin",
+    accepted: ["will begin"],
+    note: "<em>Will begin</em> — fato futuro: evento programado que ocorre independentemente de qualquer pessoa."
+  },
+  {
+    before: "Everyone thinks this wedding ",
+    hint: "(be / previsão por opinião)",
+    after: " the most beautiful one",
+    hint2: " the village has ever seen.",
+    answer: "will be",
+    accepted: ["will be"],
+    note: "<em>Will be</em> — previsão por opinião: estimativa baseada em julgamento, sem evidência imediata."
+  },
+  {
+    before: "After dinner, ",
+    hint: "(dance / sugestão shall)",
+    after: " under the stars",
+    hint2: "?\" Marcus asked with a smile.",
+    answer: "shall we dance",
+    accepted: ["shall we dance", "shall we"],
+    note: "<em>Shall we dance</em> — sugestão como pergunta, abrindo espaço para a outra pessoa responder."
+  }
 ];
 
 // ════════════════════════════════════════════
@@ -666,7 +926,7 @@ function updateProgress(sectionIdx, total, answered) {
 // ════════════════════════════════════════════
 function buildText() {
   const block = document.getElementById('text-exercise');
-  let html = '<span class="text-block-title">A Day at the Hospital</span>';
+  let html = '<span class="text-block-title">Sophie & Marcus — A Wedding Story</span>';
 
   textItems.forEach((item, i) => {
     html += `${item.before}<input class="blank-input" id="blank-${i}" type="text" placeholder="${item.hint}" autocomplete="off" spellcheck="false">${item.after}${item.hint2} `;

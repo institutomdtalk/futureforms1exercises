@@ -52,11 +52,9 @@ body {
 }
 .hero::before {
   content: ''; position: absolute; inset: 0;
-  background:
-    radial-gradient(ellipse 55% 60% at 95% 5%, rgba(196,164,90,0.09) 0%, transparent 55%),
-    radial-gradient(ellipse 40% 40% at 10% 90%, rgba(22,49,88,0.5) 0%, transparent 50%);
   pointer-events: none;
 }
+.hero-corner-glow { display: none; }
 .hero::after {
   content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 1px;
   background: linear-gradient(90deg, transparent 0%, rgba(196,164,90,0.2) 10%, rgba(196,164,90,0.75) 35%, rgba(196,164,90,1) 50%, rgba(196,164,90,0.75) 65%, rgba(196,164,90,0.2) 90%, transparent 100%);
@@ -402,6 +400,7 @@ footer::before {
 
 <!-- ═══ HERO ═══ -->
 <header class="hero">
+  <div class="hero-corner-glow"></div>
   <div class="hero-dots"></div>
   <div class="hero-geo hero-geo--ring"></div>
   <div class="hero-geo hero-geo--diamond"></div>
